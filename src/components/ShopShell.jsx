@@ -1,182 +1,106 @@
 import { Link, useLocation } from "react-router-dom";
 import {
-  Home,
-  ShoppingCart,
-  LogOut,
-  Gem,
-  BookOpen,
-  Mail,
+  CalendarDays,
+  CalendarHeart,
+  Cat,
   ClipboardList,
+  MapPin,
 } from "lucide-react";
 
 const nav = [
-  { to: "/home", label: "หน้าแรก", icon: Home },
-  { to: "/about", label: "เกี่ยวกับ", icon: BookOpen },
-  { to: "/contact", label: "ติดต่อ", icon: Mail },
-  { to: "/orders", label: "ออเดอร์", icon: ClipboardList },
+  { to: "/home", label: "หน้าแรก", icon: Cat },
+  { to: "/booking", label: "จองโต๊ะ", icon: CalendarHeart },
+  { to: "/reservations", label: "การจองของฉัน", icon: ClipboardList },
+  { to: "/about", label: "เกี่ยวกับร้าน", icon: CalendarDays },
+  { to: "/contact", label: "ติดต่อ", icon: MapPin },
 ];
 
-const grainSvg =
-  "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
-
-function NavLink({ to, label, icon: Icon, active }) {
-  return (
-    <Link
-      to={to}
-      title={label}
-      aria-label={label}
-      className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-2 border-[#c9b49a]/90 transition-all md:h-12 md:w-12 ${
-        active
-          ? "border-[#5c3d2e] bg-[#5c3d2e] text-[#faf4ea] shadow-[3px_3px_0_0_rgba(92,61,46,0.25)]"
-          : "border-transparent bg-[#faf4ea]/90 text-[#5c4d3f] shadow-sm hover:border-[#b89b7a] hover:bg-[#fffdf8] hover:text-[#3c2a22]"
-      }`}
-    >
-      <Icon className="h-5 w-5" strokeWidth={1.75} />
-    </Link>
-  );
-}
-
-function HeaderNavLink({ to, label, active }) {
-  return (
-    <Link
-      to={to}
-      className={`rounded-2xl px-3.5 py-2 text-sm font-semibold transition ${
-        active
-          ? "bg-[#5c3d2e] text-[#faf4ea] shadow-[2px_2px_0_0_rgba(139,99,70,0.35)]"
-          : "text-[#5c4d3f] hover:bg-[#faf4ea] hover:text-[#3c2a22]"
-      }`}
-    >
-      {label}
-    </Link>
-  );
-}
-
-export default function ShopShell({
-  children,
-  cart = [],
-  setIsLoggedIn = () => {},
-}) {
+export default function ShopShell({ children }) {
   const { pathname } = useLocation();
-  const count = Array.isArray(cart) ? cart.length : 0;
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-gradient-to-b from-[#e5d8c6] via-[#ebe0d2] to-[#e9dfd0] font-sans text-left text-[#3c2a22] antialiased">
-      <div
-        className="pointer-events-none fixed inset-0 z-0 opacity-[0.5] mix-blend-multiply"
-        aria-hidden
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, rgb(124 94 69 / 0.14) 1px, transparent 0)",
-          backgroundSize: "24px 24px",
-        }}
-      />
-      <div
-        className="pointer-events-none fixed inset-0 z-0 opacity-[0.045]"
-        aria-hidden
-        style={{ backgroundImage: grainSvg }}
-      />
-      <div
-        className="pointer-events-none fixed -left-28 top-16 h-80 w-80 rounded-full bg-[#c9a882]/25 blur-3xl"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none fixed -right-20 bottom-24 h-72 w-72 rounded-full bg-[#a67c52]/20 blur-3xl"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none fixed left-1/2 top-1/4 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-[#dccfb8]/35 blur-3xl"
-        aria-hidden
-      />
-
-      <header className="sticky top-0 z-50 border-b-2 border-[#c9b49a]/80 bg-[#faf4ea]/92 shadow-sm backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-8">
-          <div className="flex min-w-0 flex-1 items-center gap-3 md:gap-6">
-            <Link
-              to="/home"
-              className="group inline-flex shrink-0 items-center gap-2.5 rounded-2xl border-2 border-dashed border-[#a67c52]/55 bg-[#fffdf8] px-3 py-2 pr-4 shadow-[3px_3px_0_0_rgba(92,61,46,0.12)] transition hover:border-[#8b6346]"
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#efe0cf] text-[#5c3d2e] transition group-hover:rotate-[-4deg] group-hover:scale-105">
-                <Gem className="h-4 w-4" strokeWidth={1.75} />
+    <div className="min-h-screen bg-[#f7f5ef] text-[#26342d]">
+      <div className="bg-[#263d32] px-4 py-2 text-center text-xs font-medium tracking-wide text-[#f4eddd] sm:text-sm">
+        เปิดทุกวัน 10:00–20:00 <span className="mx-2 text-[#d9a77d]">·</span>
+        จองเวลาเล่นกับน้องเหมียวได้เลย
+      </div>
+      <header className="sticky top-0 z-30 border-b border-[#e8e4d8] bg-[#fbfaf6]/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-8">
+          <Link to="/home" className="flex shrink-0 items-center gap-2.5">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#e6eee5] text-[#476c53]">
+              <Cat className="h-6 w-6" strokeWidth={1.8} />
+            </span>
+            <span>
+              <span className="block font-craft text-base font-bold leading-tight text-[#263d32] sm:text-lg">
+                Meow &amp; chill
               </span>
-              <span className="font-craft truncate text-lg font-semibold tracking-wide text-[#3c2a22] md:text-xl">
-                Lunelle
+              <span className="block text-[11px] font-semibold tracking-[0.18em] text-[#8b765d]">
+                C A F É
               </span>
-            </Link>
+            </span>
+          </Link>
 
-            <nav
-              className="hidden min-w-0 flex-1 items-center justify-center gap-1 md:flex"
-              aria-label="เมนูหลัก"
-            >
-              {nav.map((item) => (
-                <HeaderNavLink
-                  key={item.to}
-                  to={item.to}
-                  label={item.label}
-                  active={pathname === item.to}
-                />
-              ))}
-            </nav>
-          </div>
+          <nav
+            className="hidden items-center gap-1 lg:flex"
+            aria-label="เมนูหลัก"
+          >
+            {nav.map(({ to, label }) => (
+              <Link
+                key={to}
+                to={to}
+                className={`rounded-full px-3.5 py-2 text-sm font-semibold transition ${
+                  pathname === to
+                    ? "bg-[#e6eee5] text-[#345b41]"
+                    : "text-[#58645a] hover:bg-[#f0eee6] hover:text-[#263d32]"
+                }`}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
-            <Link
-              to="/cart"
-              className="relative inline-flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-[#c9b49a] bg-[#fffdf8] text-[#3c2a22] shadow-sm transition hover:-translate-y-0.5 hover:border-[#8b6346] hover:shadow-[3px_3px_0_0_rgba(139,99,70,0.2)]"
-              aria-label="ตะกร้า"
-            >
-              <ShoppingCart className="h-5 w-5" strokeWidth={1.75} />
-              {count > 0 ? (
-                <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-lg bg-[#5c3d2e] px-1 font-craft text-[11px] font-bold text-[#faf4ea]">
-                  {count > 9 ? "9+" : count}
-                </span>
-              ) : null}
-            </Link>
-            <button
-              type="button"
-              onClick={() => setIsLoggedIn(false)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-[#c9b49a] bg-[#efe4d4]/80 text-[#5c4d3f] transition hover:bg-[#fffdf8] hover:text-[#3c2a22]"
-              title="ออกจากระบบ"
-              aria-label="ออกจากระบบ"
-            >
-              <LogOut className="h-5 w-5" strokeWidth={1.75} />
-            </button>
-          </div>
+          <Link
+            to="/booking"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#d9825b] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#c56f4c]"
+          >
+            <CalendarHeart className="h-4 w-4" />
+            <span className="hidden sm:inline">จองเลย</span>
+          </Link>
         </div>
+        <nav
+          className="flex gap-1 overflow-x-auto border-t border-[#eeeae0] px-3 py-2 lg:hidden"
+          aria-label="เมนูหลัก"
+        >
+          {nav.map(({ to, label, icon: Icon }) => (
+            <Link
+              key={to}
+              to={to}
+              aria-current={pathname === to ? "page" : undefined}
+              className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition ${
+                pathname === to
+                  ? "bg-[#e6eee5] text-[#345b41]"
+                  : "text-[#58645a] hover:bg-[#f0eee6]"
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5" />
+              {label}
+            </Link>
+          ))}
+        </nav>
       </header>
 
-      <nav
-        className="pointer-events-none fixed bottom-8 left-6 z-40 hidden md:block"
-        aria-label="เมนูลัด"
-      >
-        <div className="pointer-events-auto flex flex-col gap-2 rounded-3xl border-2 border-[#c9b49a] bg-[#faf4ea]/95 p-2 shadow-[4px_6px_0_0_rgba(92,61,46,0.12)] backdrop-blur-sm">
-          {nav.map((item) => (
-            <NavLink
-              key={item.to}
-              {...item}
-              active={pathname === item.to}
-            />
-          ))}
-        </div>
-      </nav>
-
-      <nav
-        className="fixed bottom-0 left-0 right-0 z-40 border-t-2 border-[#c9b49a]/90 bg-[#faf4ea]/96 px-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_32px_rgba(60,42,34,0.08)] backdrop-blur-md md:hidden"
-        aria-label="เมนูหลัก"
-      >
-        <div className="mx-auto flex max-w-lg items-center justify-between gap-0.5 px-1">
-          {nav.map((item) => (
-            <NavLink
-              key={item.to}
-              {...item}
-              active={pathname === item.to}
-            />
-          ))}
-        </div>
-      </nav>
-
-      <div className="relative z-10 mx-auto max-w-6xl px-4 pb-28 pt-6 md:px-8 md:pb-12 md:pl-20">
+      <main className="mx-auto max-w-6xl px-4 pb-14 pt-7 md:px-8 md:pt-10">
         {children}
-      </div>
+      </main>
+      <footer className="border-t border-[#e8e4d8] bg-[#f1efe7]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-sm text-[#667166] sm:flex-row sm:items-center sm:justify-between md:px-8">
+          <p>Meow &amp; chill café — พักใจไปกับเพื่อนขนฟู</p>
+          <p className="flex items-center gap-1.5">
+            <MapPin className="h-4 w-4 text-[#d9825b]" />
+            เปิดทุกวัน 10:00–20:00
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -1,127 +1,145 @@
 @import "tailwindcss";
 
 @theme {
-  --font-family-sans: "Sarabun", ui-sans-serif, system-ui, sans-serif;
-  --font-family-craft: "Mali", cursive, ui-serif, Georgia, serif;
+  --font-sans: "Nunito", "Sarabun", ui-sans-serif, system-ui, sans-serif;
+  --font-craft: "Mali", "Sarabun", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --text: #5c4d3f;
-  --text-h: #3c2a22;
-  --bg: #e9dfd0;
-  --surface: #faf4ea;
-  --border: #c9b49a;
-  --code-bg: #efe4d4;
-  --accent: #5c3d2e;
-  --accent-hover: #3d2619;
-  --accent-bg: rgba(92, 61, 46, 0.1);
-  --accent-border: rgba(92, 61, 46, 0.28);
-  --social-bg: rgba(239, 228, 212, 0.85);
-  --shadow:
-    rgba(60, 42, 34, 0.08) 0 10px 36px -10px,
-    rgba(60, 42, 34, 0.06) 0 4px 14px -4px;
-
-  --sans: "Sarabun", ui-sans-serif, system-ui, sans-serif;
-  --heading: "Mali", cursive, ui-serif, Georgia, serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 17px/160% var(--sans);
-  letter-spacing: 0.01em;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
+  font-family: "Nunito", "Sarabun", ui-sans-serif, system-ui, sans-serif;
+  color: #26342d;
+  background: #f7f5ef;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #a8a29e;
-    --text-h: #fafaf9;
-    --bg: #1c1917;
-    --surface: #292524;
-    --border: #44403c;
-    --code-bg: #292524;
-    --accent: #fcd34d;
-    --accent-hover: #fde68a;
-    --accent-bg: rgba(252, 211, 77, 0.1);
-    --accent-border: rgba(252, 211, 77, 0.25);
-    --social-bg: rgba(68, 64, 60, 0.45);
-    --shadow:
-      rgba(0, 0, 0, 0.45) 0 12px 40px -12px,
-      rgba(0, 0, 0, 0.3) 0 4px 16px -4px;
-  }
+* {
+  box-sizing: border-box;
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  width: 100%;
+  max-width: none;
 }
 
 body {
-  margin: 0;
+  min-width: 320px;
 }
 
-#root {
-  width: min(1126px, 100%);
-  max-width: 100%;
-  margin: 0 auto;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #527359;
+  outline-offset: 2px;
+}
+
+.delete-confirm-modal {
+  position: relative;
+  max-width: 460px;
+  overflow: hidden;
+  border: 1px solid #e8d8b5;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fffdf7, #fff8ed);
+  box-shadow: 0 22px 65px rgb(35 55 38 / 22%);
+}
+
+.delete-confirm-modal::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #a52732, #d8ad52, #176b48, #a52732);
+  content: "";
+}
+
+.delete-confirm-modal .modal-heading {
+  padding-top: 12px;
+}
+
+.delete-confirm-modal .modal-heading h2 {
+  color: #174b35;
+  font-weight: 750;
+}
+
+.delete-confirm-modal .modal-heading p {
+  color: #8b7554;
+}
+
+.delete-confirm-content {
+  padding: 22px 12px;
+  text-align: center;
+}
+
+.delete-confirm-icon {
   display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  background: var(--bg);
+  width: 68px;
+  height: 68px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  border: 2px solid #e9c5a9;
+  border-radius: 50%;
+  color: #a52732;
+  background: #fbe9e7;
+  box-shadow: 0 5px 15px rgb(165 39 50 / 10%);
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 600;
-  color: var(--text-h);
+.delete-confirm-content h3 {
+  margin-bottom: 10px;
+  color: #174b35;
+  font-size: 18px;
 }
 
-h1 {
-  font-size: 2.5rem;
-  letter-spacing: -0.04em;
-  margin: 1.75rem 0;
-  line-height: 1.15;
-  @media (max-width: 1024px) {
-    font-size: 2rem;
-    margin: 1.25rem 0;
-  }
+.delete-confirm-content p {
+  color: #665b4a;
+  line-height: 1.7;
 }
 
-h2 {
-  font-size: 1.35rem;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.5rem;
-  @media (max-width: 1024px) {
-    font-size: 1.125rem;
-  }
+.delete-confirm-content p strong {
+  color: #a52732;
 }
 
-p {
-  margin: 0;
+.delete-confirm-warning {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid #e8d8b5;
+  border-radius: 12px;
+  background: #f5f0e4;
+  font-size: 13px;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 6px;
-  color: var(--text-h);
+.delete-confirm-modal .button-secondary {
+  border: 1px solid #b8cbbd;
+  border-radius: 11px;
+  color: #176b48;
+  background: #f1f7f1;
 }
 
-code {
-  font-size: 0.9rem;
-  line-height: 135%;
-  padding: 0.25rem 0.5rem;
-  background: var(--code-bg);
+.delete-confirm-modal .button-secondary:hover {
+  background: #e3efe5;
+}
+
+.delete-confirm-modal .modal-close {
+  border-radius: 10px;
+  color: #8e1f2b;
+}
+
+.delete-confirm-modal .modal-close:hover {
+  background: #fbe9e7;
 }

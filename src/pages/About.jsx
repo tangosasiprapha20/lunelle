@@ -1,110 +1,91 @@
 import { Link } from "react-router-dom";
-import { BookOpen } from "lucide-react";
+import { CalendarHeart, Cat, Heart, Leaf, PawPrint } from "lucide-react";
 import ShopShell from "../components/ShopShell.jsx";
 
-const steps = [
+const promises = [
   {
-    n: 1,
-    title: "เลือกชิ้นที่ชอบ",
-    body: "ที่หน้าแรกแบ่งหมวดสร้อย ลูกปัด และแหวน — กดหยิบใส่ตะกร้าได้เฉพาะสินค้าที่พร้อมส่ง",
+    icon: Heart,
+    title: "ให้แมวสบายใจก่อน",
+    body: "ปล่อยให้น้องเป็นฝ่ายเลือกเข้าหา ไม่อุ้ม ไม่ไล่ตาม และไม่รบกวนตอนน้องพัก",
   },
   {
-    n: 2,
-    title: "ตรวจตะกร้า",
-    body: "ตรวจรายการและยอดรวม ลบชิ้นที่ไม่เอาได้ หากอยากเพิ่มจำนวนกลับไปหน้าแรกแล้วกดหยิบอีกครั้ง",
+    icon: Leaf,
+    title: "บรรยากาศเป็นมิตร",
+    body: "พื้นที่อบอุ่นสำหรับจิบเครื่องดื่ม อ่านหนังสือ หรือใช้เวลาช้า ๆ ไปกับเจ้าเหมียว",
   },
   {
-    n: 3,
-    title: "กรอกที่อยู่และชำระเงิน",
-    body: "กรอกชื่อ เบอร์โทร และที่อยู่จัดส่ง จากนั้นเปิด QR พร้อมเพย์ โอนแล้วแจ้งสลิปทาง Line หรือ Instagram ตามที่ระบุในหน้าชำระเงิน",
-  },
-  {
-    n: 4,
-    title: "ดูประวัติออเดอร์",
-    body: "ดูรายการได้ที่เมนูออเดอร์ สามารถลบออกจากประวัติได้เมื่อไม่ต้องการเก็บแล้ว หรือสอบถามคอลเลกชันใหม่ที่หน้าติดต่อ",
+    icon: PawPrint,
+    title: "มาเล่นอย่างอ่อนโยน",
+    body: "ใช้ของเล่นที่ร้านจัดไว้ และทำตามคำแนะนำของพนักงานเพื่อความปลอดภัยของทุกคน",
   },
 ];
 
-export default function About({
-  cart = [],
-  setIsLoggedIn = () => {},
-}) {
+export default function About() {
   return (
-    <ShopShell cart={cart} setIsLoggedIn={setIsLoggedIn}>
-      <div className="mx-auto max-w-2xl space-y-10">
-        <div className="relative overflow-hidden rounded-[2rem] border-2 border-[#c9b49a] bg-[#fffdf8] p-8 shadow-[6px_8px_0_0_rgba(92,61,46,0.1)] md:p-10">
-          <div className="absolute -left-10 bottom-0 h-32 w-32 rounded-full bg-[#dccfb8]/90 blur-2xl" aria-hidden />
-          <span className="inline-flex items-center gap-2 rounded-full border-2 border-dashed border-[#a67c52]/55 bg-[#efe4d4] px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-[#5c4d3f]">
-            <BookOpen className="h-4 w-4" aria-hidden />
-            About
+    <ShopShell>
+      <div className="mx-auto max-w-4xl space-y-12">
+        <section className="relative overflow-hidden rounded-[2rem] bg-[#e8eee5] p-7 sm:p-11">
+          <div className="relative z-10 max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-xs font-bold tracking-wider text-[#527359]">
+              <Cat className="h-4 w-4" />
+              OUR LITTLE CAT CAFE
+            </span>
+            <h1 className="font-craft mt-5 text-4xl font-bold text-[#263d32] sm:text-5xl">
+              เกี่ยวกับ Meow &amp; chill
+            </h1>
+            <p className="mt-5 text-base leading-8 text-[#59675b]">
+              คาเฟ่เล็ก ๆ สำหรับคนรักแมว ที่อยากมีมุมสบายไว้พักใจ
+              จิบเครื่องดื่มแก้วโปรด พร้อมทำความรู้จักเพื่อนขนฟูในจังหวะของตัวเอง
+            </p>
+            <p className="mt-3 text-base leading-8 text-[#59675b]">
+              เราเชื่อว่าช่วงเวลาดี ๆ ไม่ต้องรีบร้อน แค่นั่งชิล
+              เคารพพื้นที่ของน้องแมว และปล่อยให้ความน่ารักค่อย ๆ เดินมาหา
+            </p>
+          </div>
+          <span className="pointer-events-none absolute -bottom-8 -right-2 text-[12rem] opacity-20 sm:right-6 sm:text-[15rem]" aria-hidden="true">
+            🐈
           </span>
-          <h1 className="font-craft mt-4 text-3xl font-bold tracking-wide text-[#3c2a22] md:text-4xl">
-            เกี่ยวกับเรา
-          </h1>
-          <p className="mt-4 text-sm leading-relaxed text-[#5c4d3f] md:text-base">
-            <span className="font-bold text-[#3c2a22]">Lunelle</span>{" "}
-            คือร้านเครื่องประดับแฮนด์เมดที่เน้นสร้อย ลูกปัด และแหวนทำมือ
-            คัดวัสดุโทนน้ำตาลอุ่นและเอิร์ธโทน ประกอบทีละชิ้นด้วยความใส่ใจ
-          </p>
-          <p className="mt-4 text-sm leading-relaxed text-[#5c4d3f] md:text-base">
-            เราอยากให้ทุกวันมีของสวยเล็กๆ ที่ใส่ได้จริงในโทนที่อบอุ่นและเป็นกันเอง
-            หากสนใจคอลเลกชันกำลังจะมา แจ้งทางช่องทางติดต่อได้
-            เราจะแจ้งเมื่อของเข้าหรือช่วยจองล่วงหน้า
-          </p>
-        </div>
+        </section>
 
-        <div>
-          <h2 className="font-craft text-xl font-bold text-[#3c2a22] md:text-2xl">
-            วิธีใช้งานเว็บ
-          </h2>
-          <p className="mt-2 text-sm text-[#5c4d3f] md:text-base">
-            เส้นไทม์ไลน์สั้นๆ — อ่านทีละขั้นแล้วไปต่อได้เลย
-          </p>
-
-          <ol className="relative mt-8 space-y-0 pl-0">
-            <div
-              className="absolute left-[1.125rem] top-4 bottom-4 w-0.5 border-l-2 border-dashed border-[#c9b49a] md:left-5"
-              aria-hidden
-            />
-            {steps.map((s) => (
-              <li
-                key={s.n}
-                className="relative flex gap-5 pb-10 last:pb-0"
-              >
-                <span
-                  className="relative z-[1] flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border-2 border-[#5c3d2e] bg-[#5c3d2e] text-sm font-black text-[#faf4ea] shadow-md md:h-11 md:w-11 md:text-base"
-                  aria-hidden
-                >
-                  {s.n}
+        <section>
+          <div className="mb-6">
+            <p className="text-sm font-bold tracking-widest text-[#d9825b]">OUR WAY OF CHILLING</p>
+            <h2 className="font-craft mt-2 text-3xl font-bold text-[#263d32]">ความสุขของคนและแมว</h2>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {promises.map(({ icon: Icon, title, body }) => (
+              <article key={title} className="rounded-3xl border border-[#e7e3d8] bg-white p-6">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e8eee5] text-[#527359]">
+                  <Icon className="h-6 w-6" />
                 </span>
-                <div className="min-w-0 flex-1 rounded-[1.5rem] border-2 border-[#c9b49a] bg-[#fffdf8] p-5 shadow-sm">
-                  <h3 className="font-craft font-bold text-[#3c2a22]">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#5c4d3f] md:text-base">
-                    {s.body}
-                  </p>
-                </div>
+                <h3 className="font-craft mt-5 font-bold text-[#33483a]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#748074]">{body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="rounded-[2rem] border border-[#e7e3d8] bg-white p-7 sm:p-9">
+          <h2 className="font-craft text-2xl font-bold text-[#263d32]">เตรียมตัวก่อนมา</h2>
+          <ol className="mt-5 space-y-4">
+            {[
+              "เลือกวันและรอบเวลาที่ต้องการจากหน้าจอง",
+              "รอร้านติดต่อกลับเพื่อยืนยันคำขอ",
+              "มาถึงตามเวลาที่จอง แล้วทำตามคำแนะนำของพนักงาน",
+            ].map((step, index) => (
+              <li key={step} className="flex items-start gap-3 text-sm leading-6 text-[#667166]">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#e8eee5] text-xs font-bold text-[#527359]">
+                  {index + 1}
+                </span>
+                {step}
               </li>
             ))}
           </ol>
-        </div>
-
-        <div className="rounded-[1.75rem] border-2 border-dashed border-[#a67c52]/55 bg-[#efe4d4]/90 p-6">
-          <p className="text-sm font-bold text-[#5c4d3f]">ลิงก์ด่วน</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link
-              to="/home"
-              className="inline-flex min-w-[8.5rem] items-center justify-center rounded-full border-2 border-[#5c3d2e] bg-[#5c3d2e] px-5 py-2.5 text-sm font-bold text-[#faf4ea] shadow-[3px_3px_0_0_rgba(201,180,154,0.45)] transition hover:bg-[#fffdf8] hover:text-[#3c2a22]"
-            >
-              กลับหน้าแรก
-            </Link>
-            <Link
-              to="/contact"
-              className="inline-flex min-w-[8.5rem] items-center justify-center rounded-2xl border-2 border-[#c9b49a] bg-[#fffdf8] px-5 py-2.5 text-sm font-bold text-[#3c2a22] shadow-sm transition hover:border-[#a67c52]"
-            >
-              ติดต่อเรา
-            </Link>
-          </div>
-        </div>
+          <Link to="/booking" className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#d9825b] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#c56f4c]">
+            <CalendarHeart className="h-4 w-4" />
+            จองเวลาเข้าร้าน
+          </Link>
+        </section>
       </div>
     </ShopShell>
   );

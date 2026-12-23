@@ -1,16 +1,69 @@
-# React + Vite
+# CareCheck
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+CareCheck is a React + Vite hospital-area inspection application with a Node.js/Express API and MySQL persistence. Use synthetic development data only. Do not enter patient information or connect this application to HIS or medical-record systems.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20+
+- MySQL 8+
 
-## React Compiler
+## Backend setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Install backend dependencies from the existing manifest:
 
-## Expanding the ESLint configuration
+   ```powershell
+   npm --prefix backend install
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2. Copy `backend\.env.example` to `backend\.env`, then configure the database connection and a dedicated, least-privilege MySQL account. Set `INITIAL_ADMIN_USERNAME`, `INITIAL_ADMIN_EMAIL`, `INITIAL_ADMIN_FULL_NAME`, and `INITIAL_ADMIN_PASSWORD` in this local environment file. Use a strong password that meets the password policy. Never commit `.env` or share its values.
+
+3. Create the database schema:
+
+   ```text
+   mysql -u root -p
+   SOURCE backend/database/schema.sql;
+   ```
+
+   For an existing installation created before inspection snapshots were added, run the migration once after the schema:
+
+   ```text
+   SOURCE backend/database/migrations/001_inspection_result_snapshots.sql;
+   ```
+
+4. Seed the initial Checklist and create the first Admin:
+
+   ```powershell
+   npm --prefix backend run db:seed
+   npm --prefix backend run admin:bootstrap
+   ```
+
+   The bootstrap script refuses to create another Admin once one exists, and the initial Admin must change the environment-provided password at first login. Admins create Inspector and Executive accounts in User Management; there is no public signup.
+
+## Run locally
+
+Start each process in a separate terminal:
+
+```powershell
+npm --prefix backend run dev
+npm run dev
+```
+
+Vite proxies `/api` requests to `http://127.0.0.1:3001`. Open the Vite URL and choose a portal:
+
+- `/login/admin`
+- `/login/inspector`
+- `/login/executive`
+
+Dashboards are available at `/admin/dashboard`, `/inspector/dashboard`, and `/executive/dashboard`. The API authenticates with an opaque server-side session in an HttpOnly cookie; only a hash of the session token is stored in MySQL. The backend enforces portal-role matching and role permissions independently of the frontend.
+
+Inspection images are limited to JPEG, PNG, or WebP, checked against their file signatures and stored outside the public directory. Configure `UPLOAD_DIR` and `MAX_IMAGE_BYTES` in `backend\.env` for the deployment environment.
+
+## Validation
+
+```powershell
+npm run lint
+npm run build
+npm --prefix backend test
+```
+
+Database-backed login and authorization require a configured MySQL database and a bootstrapped Admin account.
